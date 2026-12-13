@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "tech.omona/datos-mx",
+  "title": "Omona · Datos MX",
+  "description": "Free, keyless Mexican official data on companies and institutions: SAT, procurement, DOF, INEGI.",
+  "version": "0.1.0",
+  "websiteUrl": "https://omona.tech/datos",
+  "repository": {
+    "url": "https://github.com/victorgalloo/omona-datos-mx",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://omona.tech/icon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://omona.tech/datos/mcp"
+    }
+  ]
+}
