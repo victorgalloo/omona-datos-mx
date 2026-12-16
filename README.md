@@ -12,7 +12,8 @@ This repository holds the public description of the service: what it serves, how
 the licenses, plus a small Python example. It does not contain the loading code or raw data.
 
 ## What it is
-As of 2026-12-12, Datos MX serves **10,131,639 rows from 123 sources**. These are rows, not unique companies.
+As of 2026-12-16, Datos MX serves **10,141,416 rows from 142 sources**. These are rows, not unique companies.
+An annual supplier record is not proof of a payment. USDOT and ROR records use separate identifiers; neither counts as an additional Mexican tax ID.
 The [live catalog](https://omona.tech/datos/v1/fuentes) includes government data, Wikidata and profiles compiled by Omona.
 
 Coverage includes SAT tax lists (69, 69-B, 69-B Bis),
@@ -97,7 +98,8 @@ source slug and the official link. Privacy: https://omona.tech/privacidad
 Conector MCP (Streamable HTTP, sin autenticación): `https://omona.tech/datos/mcp` · Página: https://omona.tech/datos · API REST:
 https://omona.tech/datos/openapi.json
 
-**Qué es:** al corte del 2026-12-12, Datos MX ofrece **10,131,639 filas de 123 fuentes**. El total cuenta filas, no empresas únicas.
+**Qué es:** al corte del 2026-12-16, Datos MX ofrece **10,141,416 filas de 142 fuentes**. El total cuenta filas, no empresas únicas.
+La presencia anual de un proveedor no acredita un pago. USDOT y ROR usan claves propias; ninguna se suma como RFC adicional.
 El [catálogo en vivo](https://omona.tech/datos/v1/fuentes) incluye datos de gobierno, Wikidata y fichas elaboradas por Omona.
 
 Puedes consultar listas del SAT (69, 69-B, 69-B Bis), compras públicas federales, índice del Diario Oficial de la Federación, directorio de
