@@ -1,5 +1,7 @@
 # Fuentes (142 servidas, 10,141,416 filas)
 
+Fuera de este total: [DENUE territorial](https://omona-denue.victor-3aa.workers.dev/), 2,372 grupos derivados de INEGI y CONASAMI, no microdatos. [Guanajuato en JSON](https://omona-denue.victor-3aa.workers.dev/v1/evolucion/11.json). Las categorías agrupadas son excluyentes, no subtotales.
+
 Corte del [catálogo](https://omona.tech/datos/v1/fuentes): 2026-12-16. También disponible con `listar_fuentes` en https://omona.tech/datos/mcp.
 El total suma las filas de las fuentes servidas, no empresas únicas. Cada fuente tiene su propio corte y condiciones de uso.
 

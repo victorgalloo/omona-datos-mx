@@ -4,6 +4,12 @@
 Datos públicos sobre empresas e instituciones de México, para agentes de IA. Gratis y sin llave.
 ([Español abajo](#español))
 
+[DENUE territorial](https://omona-denue.victor-3aa.workers.dev/) · [JSON](https://omona-denue.victor-3aa.workers.dev/v1/evolucion.json)
+
+ES: Comparación de establecimientos entre mayo y noviembre de 2026 por entidad, zona salarial, sector y tamaño. Sin educación. Consulta estadística independiente; no añade empresas al catálogo ni está en MCP.
+
+EN: Compare establishment counts in May and November 2026 by state, wage zone, sector and size. Education excluded. Separate statistical viewer, not additional companies or an MCP tool.
+
 - MCP connector (Streamable HTTP, no auth): `https://omona.tech/datos/mcp`
 - Web: https://omona.tech/datos · REST API: https://omona.tech/datos/openapi.json · Guide for models: https://omona.tech/datos/llms.txt
 - Registry name: `tech.omona/datos-mx`
