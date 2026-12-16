@@ -4,6 +4,12 @@
 Datos públicos sobre empresas e instituciones de México, para agentes de IA. Gratis y sin llave.
 ([Español abajo](#español))
 
+[Kit para agentes / Agent kit](examples/verified-rfc/) · `python3 examples/verified-rfc/agent.py "$RFC"`
+
+ES: Un RFC de persona moral → referencia histórica con fecha y enlace a [GLEIF](https://www.gleif.org/en/lei-data/global-lei-index). Sin coincidencia única, no elige. REST y MCP directos, sin llave.
+
+EN: One corporate RFC → dated [GLEIF](https://www.gleif.org/en/lei-data/global-lei-index) reference. No unique match, no selection. Direct REST and MCP, no key.
+
 [DENUE territorial](https://omona-denue.victor-3aa.workers.dev/) · [JSON](https://omona-denue.victor-3aa.workers.dev/v1/evolucion.json)
 
 ES: Comparación de establecimientos entre mayo y noviembre de 2026 por entidad, zona salarial, sector y tamaño. Sin educación. Consulta estadística independiente; no añade empresas al catálogo ni está en MCP.
