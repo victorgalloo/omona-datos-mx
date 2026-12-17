@@ -4,6 +4,16 @@
 Datos públicos sobre empresas e instituciones de México, para agentes de IA. Gratis y sin llave.
 ([Español abajo](#español))
 
+[Prueba rápida / Quickstart](examples/verified-rfc/quickstart.py) · Python 3.9+ y / and curl · HTTPS
+
+    git clone https://github.com/victorgalloo/omona-datos-mx.git
+    cd omona-datos-mx
+    python3 -IB examples/verified-rfc/quickstart.py
+
+ES: ¿Cuándo se registró el LEI de esta empresa? El ejemplo envía un RFC corporativo público fijo a Omona (REST y MCP) y contrasta el identificador y la fecha de alta con GLEIF (CC0 1.0). Cita `citation`, `registration` y el corte `source_cut`. No es la fecha de constitución ni prueba de vigencia fiscal. Si falla, no concluyas nada.
+
+EN: When was the company's LEI registered? The demo sends one fixed public corporate RFC to Omona (REST and MCP), then checks the identifiers and registration date against GLEIF (CC0 1.0). Cite `citation`, `registration` and snapshot date `source_cut`. This is not incorporation or proof of tax standing. Abstain on error.
+
 [Kit para agentes / Agent kit](examples/verified-rfc/) · `python3 examples/verified-rfc/agent.py "$RFC"`
 
 ES: Un RFC de persona moral → referencia histórica con fecha y enlace a [GLEIF](https://www.gleif.org/en/lei-data/global-lei-index). Sin coincidencia única, no elige. REST y MCP directos, sin llave.
