@@ -3,7 +3,7 @@ import datetime as dt
 import json, re, subprocess, sys, time
 from urllib.parse import urlencode
 
-BASE = 'https://omona-datos-mx.victor-3aa.workers.dev'
+BASE = 'https://omona.tech/datos'
 PAT = re.compile('[A-ZÑ&]{3}[0-9]{6}[A-Z0-9]{3}')
 LOG = []
 HEADERS = []
@@ -39,24 +39,37 @@ def both(tool, **args):
     result=rpc('tools/call',{'name':tool,'arguments':args})
     require(not result.get('isError'), 'tool error')
     mcp=result['structuredContent']
-    require(rest==mcp,tool+' payload mismatch')
+    require(rest==mcp==json.loads(result['content'][0]['text']),tool+' payload mismatch')
     return rest
 
 def fact(d, rfc):
-    require(d['consulta']=='rfc' and d['rfc']==[rfc], 'not exact')
-    if d['encontrado'] is False and d['resultados']==[] and d['fuentes_consultadas']:
-        return {'status':'not_observed_in_results','compliance':None}
-    require(d['encontrado'] is True,'unknown coverage')
-    matches=[(s,x) for s in d['resultados'] if s['fuente']=='gleif-lei-mexico' for x in s['tablas']['entidades'] if x.get('rfc')==rfc]
-    if len(matches)!=1:
-        return {'status':'no_unique_exact_LEI_evidence'}
-    s,x=matches[0]
-    require(s['registros']==s['registros_totales']==1,'incomplete or ambiguous source')
-    require(s['licencia']['nombre']=='CC0 1.0' and x['corte']==s['corte'],'scope changed')
-    require(re.fullmatch('[A-Z0-9]{20}',x['lei']),'bad LEI')
-    dates=[dt.date.fromisoformat(x[k]) for k in ('fecha_alta_lei','fecha_ultima_actualizacion','corte')]
-    require(dates==sorted(dates) and dates[-1]<=dt.datetime.now(dt.timezone.utc).date(),'date conflict')
-    return dict(status='historical_reference',rfc=rfc,lei=x['lei'],registration=x['fecha_alta_lei'],record_updated=x['fecha_ultima_actualizacion'],source_cut=s['corte'],source=s['liga_oficial'],license=s['licencia']['nombre'],terms=s['licencia']['liga'],citation='https://api.gleif.org/api/v1/lei-records/'+x['lei'])
+    require(d['rfc'] == rfc and isinstance(d['hechos'], list), 'not exact')
+    matches = [h for h in d['hechos'] if h['institucion'] == 'GLEIF']
+    if len(matches) != 1:
+        return {'status': 'no_unique_exact_LEI_evidence'}
+    h = matches[0]
+    lei = h['lei']
+    require(type(h['registros']) is int and h['registros'] == 1, 'ambiguous source')
+    require(re.fullmatch('[A-Z0-9]{20}', lei), 'bad LEI')
+    require(h['url'] == 'https://search.gleif.org/#/record/' + lei, 'wrong record')
+    require(h['licencia'] == 'CC0 1.0' and h['licencia_url'] ==
+            'https://www.gleif.org/en/meta/lei-data-terms-of-use', 'terms changed')
+    cut = dt.date.fromisoformat(h['actualizado_al'])
+    citation = 'https://api.gleif.org/api/v1/lei-records/' + lei
+    record = request(citation)['data']
+    attrs = record['attributes']
+    require(record['id'] == lei and attrs['entity']['registeredAs'] == rfc, 'identity mismatch')
+    reg = attrs['registration']
+    initial = dt.date.fromisoformat(reg['initialRegistrationDate'][:10])
+    updated = dt.date.fromisoformat(reg['lastUpdateDate'][:10])
+    today = dt.datetime.now(dt.timezone.utc).date()
+    # A newer primary record does not refresh the Omona snapshot.
+    require(str(initial.year) == h['anio'] and initial <= cut <= today
+            and initial <= updated <= today, 'date conflict')
+    return dict(status='historical_reference', rfc=rfc, lei=lei,
+                registration=initial.isoformat(), record_updated=updated.isoformat(),
+                source_cut=cut.isoformat(), source=h['url'], license=h['licencia'],
+                terms=h['licencia_url'], citation=citation)
 
 def lookup(key):
     require(PAT.fullmatch(key), 'exact corporate RFC required')
@@ -72,7 +85,7 @@ def lookup(key):
     require('empresa' in tools,'missing tool')
     data=both('empresa',rfc=key)
     f=fact(data,key)
-    output=dict(protocol=version,tools=tools,matched_payload=True,evidence=f)
+    output=dict(gleif_match=['rfc','lei','registration_year'] if f['status']=='historical_reference' else [],protocol=version,tools=tools,matched_payload=True,evidence=f)
     output['checked_utc']=dt.datetime.now(dt.timezone.utc).isoformat()
     return output
 

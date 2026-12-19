@@ -12,18 +12,10 @@ def verify():
     client = import_module('agent')
     if Path(client.__file__).resolve() != Path(__file__).resolve().with_name('agent.py'):
         raise ImportError('unexpected client')
-    client.BASE = 'https://omona.tech/datos'
     report = client.lookup('BIM011108DJ5')
     fact = report['evidence']
     if fact['status'] != 'historical_reference':
         raise ValueError('no unique reference')
-    record = client.request(fact['citation'])['data']
-    attrs = record['attributes']
-    if (record['id'] != fact['lei'] or
-            attrs['entity']['registeredAs'] != fact['rfc'] or
-            attrs['registration']['initialRegistrationDate'][:10] != fact['registration']):
-        raise ValueError('primary record mismatch')
-    report['gleif_match'] = ['rfc', 'lei', 'registration']
     return report
 
 
